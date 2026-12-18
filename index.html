@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShopEase | Online Store</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">ShopEase<span>.</span></a>
+    <nav>
+      <a href="#products">Products</a>
+      <button class="nav-btn" id="ordersBtn">My Orders</button>
+      <button class="nav-btn" id="cartBtn">Cart <b id="cartCount">0</b></button>
+      <span id="accountArea"><button class="primary small" id="loginBtn">Login</button></span>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <p class="eyebrow">EVERYDAY SHOPPING, MADE EASY</p>
+        <h1>Find what you need.<br><span>Love what you get.</span></h1>
+        <p class="hero-copy">Explore useful products, shop with confidence and track your orders in one place.</p>
+        <a class="primary link-button" href="#products">Explore Products</a>
+      </div>
+      <div class="hero-art">🛍️</div>
+    </section>
+
+    <section class="section" id="products">
+      <div class="section-heading">
+        <div><p class="eyebrow">OUR COLLECTION</p><h2>Popular products</h2></div>
+        <input id="searchBox" class="search" placeholder="Search products...">
+      </div>
+      <div id="productGrid" class="product-grid"></div>
+    </section>
+
+    <section class="section panel hidden" id="ordersPanel">
+      <div class="section-heading"><div><p class="eyebrow">PURCHASE HISTORY</p><h2>Order tracking</h2></div><button class="outline" id="closeOrders">Close</button></div>
+      <div id="ordersList"></div>
+    </section>
+
+    <section class="section panel hidden" id="adminPanel">
+      <div class="section-heading"><div><p class="eyebrow">STORE CONTROL</p><h2>Admin dashboard</h2></div></div>
+      <h3>Add a product</h3>
+      <form id="productForm" class="admin-form">
+        <input name="name" placeholder="Product name" required>
+        <input name="price" type="number" min="0" step="0.01" placeholder="Price (₹)" required>
+        <input name="stock" type="number" min="0" placeholder="Stock" required>
+        <input name="image_url" placeholder="Image URL (optional)">
+        <input name="description" placeholder="Description">
+        <button class="primary" type="submit">Add product</button>
+      </form>
+      <h3>Manage products</h3><div id="adminProducts"></div>
+      <h3>All customer orders</h3><div id="adminOrders"></div>
+    </section>
+  </main>
+
+  <footer>© 2026 ShopEase. Built as a full-stack e-commerce project.</footer>
+
+  <div class="modal hidden" id="authModal">
+    <div class="modal-card">
+      <button class="x" id="closeAuth">×</button>
+      <p class="eyebrow">WELCOME TO SHopease</p><h2 id="authTitle">Login</h2>
+      <form id="authForm">
+        <input id="authName" placeholder="Your name" class="hidden">
+        <input id="authEmail" type="email" placeholder="Email address" required>
+        <input id="authPassword" type="password" placeholder="Password (min. 6 characters)" required>
+        <button class="primary full" id="authSubmit">Login</button>
+      </form>
+      <p class="switch-text" id="switchAuth">New here? <button id="switchAuthBtn">Create an account</button></p>
+      <p id="authMessage" class="message"></p>
+    </div>
+  </div>
+
+  <aside class="cart-drawer hidden" id="cartDrawer">
+    <div class="drawer-heading"><h2>Your cart</h2><button class="x" id="closeCart">×</button></div>
+    <div id="cartItems"></div>
+    <div class="cart-bottom"><h3>Total: <span id="cartTotal">₹0.00</span></h3><button class="primary full" id="checkoutBtn">Checkout</button><p id="cartMessage" class="message"></p></div>
+  </aside>
+  <div class="shade hidden" id="shade"></div>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
